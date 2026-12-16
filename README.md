@@ -4,6 +4,40 @@
 
 Solutions for [Advent of Code](https://adventofcode.com/) in [Rust](https://www.rust-lang.org/).
 
+## 📋 Cheatsheet: one day from start to finish
+
+Run these from the project folder. The example is day 3; change the number for other days.
+
+```sh
+cargo scaffold 3 --download    # 1. create src/bin/03.rs and get the puzzle + input
+cargo read 3                   # 2. read the puzzle
+                               # 3. paste the puzzle's example into data/examples/03.txt
+                               #    and set the expected answer in the test in src/bin/03.rs
+cargo test --bin 03 part_one   # 4. check your code on the example
+cargo solve 03                 # 5. run it on your real input
+cargo solve 03 --submit 1      # 6. send the part 1 answer
+
+cargo download 3               # 7. part 1 accepted: fetch the text of part two
+cargo read 3                   # 8. read part two, then write part_two
+cargo test --bin 03 part_two
+cargo solve 03 --submit 2      # 9. send the part 2 answer
+
+git add src/bin/03.rs          # 10. save your code
+git commit -m "Solve day 3"
+git push
+```
+
+| Command | What it does |
+|---|---|
+| `scaffold` | creates the files for a new day |
+| `download` | saves the input and puzzle text into `data/` |
+| `read` | shows the puzzle in the terminal |
+| `test` | runs your code on the **example** |
+| `solve` | runs your code on **your input** |
+| `--submit 1` / `--submit 2` | sends the answer for that part |
+
+`download`, `read` and `--submit` need your session cookie, see [aoc-cli setup](#configure-aoc-cli-integration). Don't commit your inputs or puzzle text.
+
 <!--- advent_readme_stars table --->
 
 <!--- benchmarking table --->
