@@ -1,37 +1,50 @@
 advent_of_code::solution!(1);
 
-pub fn part_one(input: &str) -> Option<u64> {
-    let _lines: Vec<&str> = input.lines().collect();
-    let mut lookup: std::collections::HashMap<&str, u64> = std::collections::HashMap::new();
-    for line in _lines {
-        let parts: Vec<&str> = line.split(" ").collect();
-        let key = parts[0];
-        if lookup.contains_key(key) {
-            let current_value = lookup.get(key).unwrap();
-            lookup.insert(key, current_value + 1);
-        } else {
-            lookup.insert(key, 1);
+type keyPairInt = Option<(u64, u64)>;
+// Key, Value = x times
+
+fn insert_into_result(result: &mut [keyPairInt; 3], value: [u64; 2]) {
+    let mut i = 0;
+    while i < result.len() && result[i].is_some() && result[i].unwrap().1 >= value[1] {
+        i += 1;
+    }   
+    if i < result.len() {
+        let mut buff = result[i];
+        result[i] = Some((value[0], value[1]));
+
+        while i + 1 < result.len() {
+            let temp = result[i + 1];
+            result[i + 1] = buff;
+            buff = temp;
+            i += 1;
         }
     }
+}
 
-    let mut max_three: [(&str, u64); 3] = [("", 0); 3];
-    for (id, count) in lookup {
-        if count > max_three[0].1 {
-            max_three[2] = max_three[1];
-            max_three[1] = max_three[0];
-            max_three[0] = (id, count);
-        } else if count > max_three[1].1 {
-            max_three[2] = max_three[1];
-            max_three[1] = (id, count);
-        } else if count > max_three[2].1 {
-            max_three[2] = (id, count);
+pub fn part_one(input: &str) -> Option<u64> {
+    let mut _lines: Vec<u64> = input.lines().map(|line| line.parse::<u64>().ok()).collect::<Option<Vec<u64>>>()?;
+    let mut result: [keyPairInt; 3] = [None; 3];
+
+    _lines.sort(); 
+
+    let mut i = 0;
+    while i < (_lines.len() - 1) {
+        let mut count = 0;
+        while i + count + 1 < _lines.len() && _lines[i + count + 1] == _lines[i] {
+            count += 1;
         }
+
+        insert_into_result(&mut result, [_lines[i], count as u64]);
+        i += count + 1;
     }
 
     let mut product: u64 = 1;
-    for (id, _count) in max_three {
-        let number: u64 = id.parse().ok()?;
-        product *= number;
+    for pair in result {
+        if pair.is_none() {
+            continue;
+        }
+        let (id, _) = pair.unwrap(); 
+        product *= id;
     }
     Some(product)
 }
